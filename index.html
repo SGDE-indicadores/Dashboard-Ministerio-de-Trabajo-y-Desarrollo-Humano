@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Indicadores | MTDH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --azul:       #0B1F5B;
+    --azul-med:   #1A3A8F;
+    --azul-light: #E8EEF8;
+    --azul-pale:  #F2F5FB;
+    --amarillo:   #F4B400;
+    --amarillo-d: #C99200;
+    --amarillo-l: #FEF7DC;
+    --rojo:       #D63B2F;
+    --rojo-l:     #FDECEA;
+    --verde:      #1B7A4A;
+    --verde-l:    #E6F4EC;
+    --gris:       #F5F6F8;
+    --gris-bd:    #DDE2EE;
+    --texto:      #1A1E2E;
+    --subtexto:   #5A6180;
+    --blanco:     #FFFFFF;
+    --shadow:     0 2px 12px rgba(11,31,91,0.10);
+    --shadow-lg:  0 4px 24px rgba(11,31,91,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #EDF0F7;
+    color: var(--texto);
+    font-size: 14px;
+    min-height: 100vh;
+    padding-bottom: 70px;
+  }
+
+  /* ── LOGO BAR ── */
+  .logo-bar {
+    background: #FFFFFF;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid var(--amarillo);
+  }
+  .logo-bar .brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--azul);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo-bar .brand span { color: var(--rojo); }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--azul);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .header-logo {
+    width: 36px; height: 36px; background: var(--amarillo);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 15px; color: var(--azul); letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 17px; color: var(--blanco); letter-spacing: 0.3px;
+  }
+  .header-sub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .header-badge {
+    background: rgba(244,180,0,0.18); border: 1px solid rgba(244,180,0,0.40);
+    color: var(--amarillo); padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  }
+
+  /* ── MENÚ GLOBAL ── */
+  .mega-nav {
+    background: var(--azul-med); position: sticky; top: 60px; z-index: 98;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .mega-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 4px; }
+  .mega-item {
+    background: none; border: none; color: rgba(255,255,255,0.85); font-family: 'Barlow', sans-serif;
+    font-size: 13px; font-weight: 600; padding: 12px 14px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; transition: color .15s ease;
+  }
+  .mega-item:hover { color: var(--amarillo); }
+  .mega-caret { font-size: 9px; }
+  .mega-item-wrap { position: relative; }
+  .mega-dropdown {
+    display: none; position: absolute; top: 100%; left: 0; background: var(--blanco);
+    border-radius: 0 0 10px 10px; box-shadow: var(--shadow-lg); padding: 10px; min-width: 260px;
+    border: 1px solid var(--gris-bd); border-top: 3px solid var(--amarillo); z-index: 200;
+  }
+  .mega-dropdown.open { display: flex; flex-direction: column; }
+  .mega-dropdown-wide.open { display: flex; flex-direction: row; gap: 24px; min-width: 460px; }
+  .mega-dropdown a {
+    color: var(--texto); text-decoration: none; font-size: 12.5px; padding: 7px 10px; border-radius: 6px;
+    white-space: nowrap; cursor: pointer;
+  }
+  .mega-dropdown a:hover { background: var(--azul-pale); color: var(--azul); }
+  .mega-dropdown a.mega-sub { padding-left: 20px; font-size: 11.5px; color: var(--subtexto); }
+  .mega-col { display: flex; flex-direction: column; min-width: 200px; }
+  .mega-col-title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--amarillo-d); padding: 6px 10px 4px;
+  }
+  @media (max-width: 760px) {
+    .mega-nav-inner { padding: 0 16px; overflow-x: auto; }
+    .mega-dropdown-wide.open { flex-direction: column; min-width: 240px; }
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--blanco);
+    border-bottom: 2px solid var(--gris-bd);
+    padding: 10px 32px;
+    font-size: 12.5px;
+    display: flex; align-items: center; gap: 8px;
+    position: sticky; top: 105px; z-index: 97;
+  }
+  .breadcrumb a { color: var(--subtexto); text-decoration: none; font-weight: 600; cursor: pointer; }
+  .breadcrumb a:hover { color: var(--azul); }
+  .bc-sep { color: var(--gris-bd); }
+  .bc-current { color: var(--azul); font-weight: 700; }
+
+  /* ── LAYOUT ── */
+  .main { padding: 28px 32px 40px; max-width: 1200px; margin: 0 auto; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(120deg, var(--azul), var(--azul-med));
+    border-radius: 16px;
+    padding: 30px 34px;
+    color: var(--blanco);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.2px; color: var(--amarillo); margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 30px; letter-spacing: 0.2px; margin-bottom: 8px;
+  }
+  .hero p { font-size: 13.5px; color: rgba(255,255,255,0.8); max-width: 640px; line-height: 1.5; }
+  .hero-chips { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .hero-chip {
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 20px; padding: 5px 13px; font-size: 12px;
+  }
+  .hero-chip strong { color: var(--amarillo); }
+
+  /* ── SECTION TITLE ── */
+  .section-lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; color: var(--subtexto);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 16px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--amarillo);
+    display: inline-block;
+  }
+
+  /* ── OPTION GRID (nivel 1/2/3) ── */
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 8px; }
+  .opt-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 720px) { .opt-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .opt-grid-3 { grid-template-columns: 1fr 1fr; } }
+
+  .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+  @media (max-width: 900px) { .item-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 580px) { .item-grid { grid-template-columns: 1fr; } }
+  .item-card {
+    background: var(--blanco); border: 1px solid var(--gris-bd); border-radius: 10px;
+    padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .item-card .item-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13.5px; color: var(--azul); }
+
+  /* ── STAT CARD (cifra grande, pestañas de cobertura) ── */
+  .stat-card {
+    background: var(--blanco); border: 1px solid var(--gris-bd); border-radius: 14px;
+    padding: 26px 28px; box-shadow: var(--shadow); max-width: 420px;
+  }
+  .stat-card .stat-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--subtexto); margin-bottom: 8px; }
+  .stat-card .stat-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 36px; color: var(--azul); line-height: 1; }
+  .stat-card .stat-note { font-size: 12px; color: var(--subtexto); margin-top: 10px; line-height: 1.5; }
+
+  .opt-card {
+    background: var(--blanco); border-radius: 14px; box-shadow: var(--shadow);
+    padding: 26px 26px 22px; text-decoration: none; color: var(--texto);
+    border: 1px solid var(--gris-bd); border-top: 4px solid var(--azul);
+    display: block; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .opt-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .opt-card.amarillo { border-top-color: var(--amarillo); }
+  .opt-card .opt-tag {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--subtexto); margin-bottom: 8px;
+  }
+  .opt-card .opt-title {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px;
+    color: var(--azul); margin-bottom: 8px;
+  }
+  .opt-card .opt-desc { font-size: 12.5px; color: var(--subtexto); line-height: 1.5; margin-bottom: 16px; }
+  .opt-card .opt-footer { display: flex; align-items: center; justify-content: space-between; }
+  .opt-arrow { color: var(--azul); font-size: 18px; }
+  .opt-icon {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--azul-pale);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .opt-icon svg { width: 26px; height: 26px; stroke: var(--azul); fill: none; stroke-width: 1.7; }
+  .opt-icon.amarillo { background: var(--amarillo-l); }
+  .opt-icon.amarillo svg { stroke: var(--amarillo-d); }
+  .opt-card.selected { border-color: var(--azul); box-shadow: 0 0 0 2px rgba(11,31,91,0.16), var(--shadow-lg); }
+  .opt-card.amarillo.selected { border-color: var(--amarillo-d); box-shadow: 0 0 0 2px rgba(244,180,0,0.28), var(--shadow-lg); }
+  .opt-card.dimmed { opacity: 0.5; }
+
+  /* ── EXPANSIÓN INLINE (KPIs nivel 2) ── */
+  .kpis-expand { display: none; margin-top: 22px; padding-left: 22px; border-left: 3px solid var(--gris-bd); }
+  .kpis-expand.open { display: block; animation: fadeSlide .25s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .subopt-context {
+    font-size: 11.5px; font-weight: 700; color: var(--subtexto); text-transform: uppercase;
+    letter-spacing: 0.6px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .subopt-context .tag-tipo { color: var(--azul); }
+  .subopt-context .tag-tipo.amarillo { color: var(--amarillo-d); }
+
+  .subopt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .subopt-grid { grid-template-columns: 1fr; } }
+
+  .subopt-card {
+    background: var(--blanco); border-radius: 10px; box-shadow: var(--shadow);
+    padding: 14px 18px; text-decoration: none; color: var(--texto);
+    border: 1px solid var(--gris-bd); border-left: 4px solid var(--azul);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .subopt-card:hover { transform: translateX(2px); box-shadow: var(--shadow-lg); }
+  .subopt-card.amarillo { border-left-color: var(--amarillo); }
+  .subopt-card .subopt-main { min-width: 0; }
+  .subopt-icon {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--azul-pale);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .subopt-icon svg { width: 22px; height: 22px; stroke: var(--azul); fill: none; stroke-width: 1.8; }
+  .subopt-icon.amarillo { background: var(--amarillo-l); }
+  .subopt-icon.amarillo svg { stroke: var(--amarillo-d); }
+  .subopt-card .subopt-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16.5px; color: var(--azul); }
+  .subopt-card .subopt-desc { font-size: 11.5px; color: var(--subtexto); margin-top: 2px; line-height: 1.4; }
+  .subopt-card .subopt-side { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+  /* ── IND CARD (indicadores / programas) ── */
+  .ind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 980px) { .ind-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .ind-grid { grid-template-columns: 1fr; } }
+
+  .ind-card {
+    background: var(--blanco); border-radius: 12px; box-shadow: var(--shadow);
+    border: 1px solid var(--gris-bd); overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .ind-stripe { height: 4px; background: linear-gradient(90deg, var(--azul), var(--azul-med)); }
+  .ind-body { padding: 16px 18px; flex: 1; }
+  .ind-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--amarillo-d); margin-bottom: 6px; }
+  .ind-nombre { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15.5px; color: var(--azul); line-height: 1.25; margin-bottom: 10px; }
+  .ind-metric-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--gris); }
+  .ind-metric-row:first-of-type { border-top: none; }
+  .ind-metric-label { font-size: 11.5px; color: var(--subtexto); }
+  .ind-metric-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--azul); }
+  .ind-metric-value.money { color: var(--verde); }
+  .ind-bar-track { height: 6px; background: var(--gris); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+  .ind-bar-fill { height: 100%; background: linear-gradient(90deg, var(--amarillo-d), var(--amarillo)); border-radius: 4px; }
+  .ind-footer { padding: 10px 18px; border-top: 1px solid var(--gris-bd); display: flex; justify-content: space-between; align-items: center; }
+  .badge-ok { font-size: 10.5px; font-weight: 700; color: var(--verde); background: var(--verde-l); padding: 3px 9px; border-radius: 20px; }
+  .badge-pend { font-size: 10.5px; font-weight: 700; color: var(--amarillo-d); background: var(--amarillo-l); padding: 3px 9px; border-radius: 20px; }
+
+  /* ── TOGGLE PERIODICIDAD ── */
+  .toggle-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+  .toggle-group { display: inline-flex; background: var(--blanco); border: 1px solid var(--gris-bd); border-radius: 30px; padding: 3px; box-shadow: var(--shadow); }
+  .toggle-btn {
+    border: none; background: none; padding: 8px 20px; border-radius: 26px; font-family: 'Barlow', sans-serif;
+    font-size: 12.5px; font-weight: 700; color: var(--subtexto); cursor: pointer; transition: all .15s ease;
+  }
+  .toggle-btn.active { background: var(--azul); color: var(--blanco); }
+  .toggle-note { font-size: 11.5px; color: var(--subtexto); max-width: 380px; text-align: right; }
+
+  /* ── FILTRO DE FECHAS ── */
+  .filter-bar {
+    background: var(--blanco); border: 1px solid var(--gris-bd); border-radius: 12px;
+    padding: 14px 18px; display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+    box-shadow: var(--shadow); margin-bottom: 10px;
+  }
+  .filter-field { display: flex; flex-direction: column; gap: 5px; }
+  .filter-field label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--subtexto); font-weight: 700; }
+  .filter-field input[type="month"] {
+    background: var(--gris); border: 1px solid var(--gris-bd); color: var(--texto);
+    font-family: 'Barlow', sans-serif; font-size: 13px; padding: 8px 10px; border-radius: 7px; outline: none;
+  }
+  .filter-field input[type="month"]:focus { border-color: var(--azul); }
+  .filter-actions { display: flex; gap: 8px; }
+  .btn { font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--gris-bd); cursor: pointer; }
+  .btn-apply { background: var(--azul); color: var(--blanco); border: none; }
+  .btn-apply:hover { background: var(--azul-med); }
+  .btn-reset { background: transparent; color: var(--subtexto); }
+  .btn-reset:hover { color: var(--azul); border-color: var(--azul); }
+  .filter-status { margin-left: auto; font-size: 12px; color: var(--subtexto); align-self: center; }
+  .filter-status b { color: var(--azul); font-weight: 700; }
+  .filter-warning { width: 100%; font-size: 12px; color: var(--rojo); display: none; }
+  .filter-chips { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .chip-btn {
+    font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--azul);
+    background: var(--azul-light); border: 1px solid var(--azul-light); padding: 6px 14px;
+    border-radius: 20px; cursor: pointer;
+  }
+  .chip-btn:hover { background: #DCE5F5; }
+
+  /* ── KPI TOTAL BAR ── */
+  .total-bar {
+    margin-top: 22px; background: linear-gradient(100deg, var(--azul), var(--azul-med));
+    border-radius: 14px; padding: 20px 26px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--blanco);
+  }
+  .total-bar .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.75); }
+  .total-bar .value { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; color: var(--amarillo); }
+
+  .source-note { margin-top: 14px; font-size: 11px; color: var(--subtexto); text-align: right; }
+
+  /* ── PLACEHOLDER ── */
+  .placeholder-box {
+    background: var(--blanco); border: 2px dashed var(--gris-bd); border-radius: 14px;
+    padding: 50px 30px; text-align: center; color: var(--subtexto);
+  }
+  .placeholder-box .icon { font-size: 30px; margin-bottom: 10px; }
+  .placeholder-box .msg { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; color: var(--azul); margin-bottom: 6px; }
+
+  /* ── FOOTER ── */
+  .dashboard-footer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; width: 100%;
+    background: var(--azul); color: rgba(255,255,255,0.66); text-align: center;
+    font-size: 11px; line-height: 1.45; padding: 12px 24px;
+    box-shadow: 0 -1px 8px rgba(11,31,91,0.14);
+  }
+  .dashboard-footer strong { color: rgba(255,255,255,0.9); font-weight: 700; }
+
+  @media (max-width: 760px) {
+    .header, .logo-bar, .breadcrumb, .main { padding-left: 16px; padding-right: 16px; }
+    .header-sub { display: none; }
+    .hero { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="logo-bar">
+  <img src="EL_NUEVO_ECUADOR_LOGO.png" alt="El Nuevo Ecuador — Defiende, Impulsa, Construye" style="height:34px;">
+</div>
+
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">MTDH</div>
+    <div>
+      <div class="header-title">Ministerio de Trabajo y Desarrollo Humano</div>
+      <div class="header-sub">Dirección de Estudios y Análisis · Subsecretaría de Gestión de Datos y Estudios</div>
+    </div>
+  </div>
+  <div class="header-badge" id="headerBadge">Portal de Indicadores</div>
+</header>
+
+<nav class="mega-nav" id="megaNav">
+  <div class="mega-nav-inner">
+    <a class="mega-item" onclick="nav('inicio'); closeMegaMenus();">Inicio</a>
+
+    <div class="mega-item-wrap">
+      <button class="mega-item" onclick="toggleMega('pnd')">PND <span class="mega-caret">▾</span></button>
+      <div class="mega-dropdown" id="mega-pnd">
+        <a href="https://sgde-indicadores.github.io/Plan-Nacional-de-Desarrollo/index.html">Protección Social e Inclusión Económica</a>
+        <a href="https://sgde-indicadores.github.io/Propuesta-Dashboard-ENEMDU-Trabajo/index.html">Trabajo</a>
+      </div>
+    </div>
+
+    <div class="mega-item-wrap">
+      <button class="mega-item" onclick="toggleMega('kpis')">KPIs <span class="mega-caret">▾</span></button>
+      <div class="mega-dropdown" id="mega-kpis">
+        <a onclick="nav('kpis-proteccion-social'); closeMegaMenus();">Protección Social e Inclusión Económica</a>
+        <a onclick="nav('kpis-trabajo'); closeMegaMenus();">Trabajo</a>
+        <a onclick="nav('kpis-pueblos'); closeMegaMenus();">Pueblos</a>
+        <a onclick="nav('kpis-cdh-movilidad'); closeMegaMenus();">CDH y Movilidad</a>
+        <a onclick="nav('kpis-incentivos'); closeMegaMenus();">Incentivos Temporales</a>
+      </div>
+    </div>
+
+    <div class="mega-item-wrap">
+      <button class="mega-item" onclick="toggleMega('presupuesto')">Presupuesto <span class="mega-caret">▾</span></button>
+      <div class="mega-dropdown" id="mega-presupuesto">
+        <a onclick="nav('presupuesto-gobierno'); closeMegaMenus();">Periodo de gobierno</a>
+        <a onclick="nav('presupuesto-fiscal'); closeMegaMenus();">Año fiscal</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<nav class="breadcrumb" id="breadcrumb"></nav>
+
+<main class="main">
+
+  <!-- ============ INICIO ============ -->
+  <section class="page" id="page-inicio">
+    <div class="hero">
+      <div class="hero-eyebrow">República del Ecuador</div>
+      <h1>Portal de Indicadores</h1>
+      <p>Punto de entrada único a los tableros de seguimiento del Plan Nacional de Desarrollo, los KPIs, y el presupuesto.</p>
+    </div>
+    <div class="section-lbl">Elige una sección</div>
+    <div class="opt-grid opt-grid-3">
+      <a class="opt-card" onclick="nav('pnd')">
+        <div class="opt-tag">Plan Nacional de Desarrollo</div>
+        <div class="opt-title">PND 2025–2029</div>
+        <div class="opt-desc">Seguimiento de los indicadores estratégicos del Plan Nacional de Desarrollo.</div>
+        <div class="opt-footer"><span class="badge-ok">● Disponible</span><span class="opt-arrow">→</span></div>
+      </a>
+      <a class="opt-card amarillo" onclick="nav('kpis')">
+        <div class="opt-tag">Indicadores de gestión</div>
+        <div class="opt-title">KPIs</div>
+        <div class="opt-desc">Indicadores por área: Protección Social, Trabajo, Pueblos, CDH y Movilidad, Incentivos Temporales.</div>
+        <div class="opt-footer"><span class="badge-ok">● Disponible</span><span class="opt-arrow">→</span></div>
+      </a>
+      <a class="opt-card" onclick="nav('presupuesto-gobierno')">
+        <div class="opt-tag">Ejecución presupuestaria</div>
+        <div class="opt-title">Presupuesto</div>
+        <div class="opt-desc">Seguimiento de la ejecución presupuestaria institucional.</div>
+        <div class="opt-footer"><span class="badge-pend">● En construcción</span><span class="opt-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ PND ============ -->
+  <section class="page" id="page-pnd">
+    <div class="hero">
+      <div class="hero-eyebrow">Plan Nacional de Desarrollo</div>
+      <h1>Seguimiento del PND 2025–2029</h1>
+      <p>Elige el área para ver sus indicadores estratégicos del Plan Nacional de Desarrollo.</p>
+    </div>
+    <div class="section-lbl">Elige un área</div>
+    <div class="opt-grid">
+      <a class="opt-card" href="https://sgde-indicadores.github.io/Plan-Nacional-de-Desarrollo/index.html">
+        <div class="opt-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="12.5" r="2"/><path d="M3.5 20c0-3.3 2-5.5 4.5-5.5 1.3 0 2.4.6 3.2 1.6"/><path d="M20.5 20c0-3.3-2-5.5-4.5-5.5-1.3 0-2.4.6-3.2 1.6"/><path d="M8.5 20c.3-2.2 1.7-3.6 3.5-3.6s3.2 1.4 3.5 3.6"/></svg>
+        </div>
+        <div class="opt-title">Protección Social e Inclusión Económica</div>
+        <div class="opt-desc">Portal PND del Ministerio de Trabajo y Desarrollo Humano: pobreza, protección social, primera infancia, desnutrición crónica y más.</div>
+        <div class="opt-footer"><span class="badge-ok">● Disponible</span><span class="opt-arrow">→</span></div>
+      </a>
+      <a class="opt-card amarillo" href="https://sgde-indicadores.github.io/Propuesta-Dashboard-ENEMDU-Trabajo/index.html">
+        <div class="opt-icon amarillo">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><rect x="2.5" y="15" width="19" height="2.6" rx="1.2"/><path d="M12 8V5"/><path d="M9 5h6"/><path d="M16.5 19l3.5 3.5M18.7 16.3a2.6 2.6 0 1 1-2.6 2.6"/></svg>
+        </div>
+        <div class="opt-title">Trabajo</div>
+        <div class="opt-desc">Panel ENEMDU de indicadores de mercado laboral del Ministerio de Trabajo y Desarrollo Humano.</div>
+        <div class="opt-footer"><span class="badge-ok">● Disponible</span><span class="opt-arrow">→</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ KPIS (5 áreas directas, sin Institucional/Estratégico) ============ -->
+  <section class="page" id="page-kpis">
+    <div class="hero">
+      <div class="hero-eyebrow">KPIs</div>
+      <h1>Indicadores de gestión</h1>
+      <p>Elige el área que quieres consultar.</p>
+    </div>
+    <div class="section-lbl">Elige un área</div>
+    <div class="opt-grid opt-grid-3" id="kpisAreaGrid"></div>
+  </section>
+
+  <!-- ============ PRESUPUESTO ============ -->
+  <section class="page" id="page-presupuesto">
+    <div class="hero">
+      <div class="hero-eyebrow">Presupuesto</div>
+      <h1>Ejecución presupuestaria</h1>
+      <p>Consulta la ejecución por periodo de gobierno o por año fiscal.</p>
+    </div>
+    <div class="toggle-bar">
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btn-presupuesto-gobierno" onclick="nav('presupuesto-gobierno')">Periodo de gobierno</button>
+        <button class="toggle-btn" id="btn-presupuesto-fiscal" onclick="nav('presupuesto-fiscal')">Año fiscal</button>
+      </div>
+    </div>
+    <div class="placeholder-box">
+      <div class="icon">🛠</div>
+      <div class="msg">Sección en construcción</div>
+      <div id="presupuestoMsg">Aún no hay datos de presupuesto por periodo de gobierno cargados en el portal.</div>
+    </div>
+  </section>
+
+  <!-- ============ PÁGINA GENÉRICA (placeholder simple, reutilizable) ============ -->
+  <section class="page" id="page-generic">
+    <div class="hero">
+      <div class="hero-eyebrow" id="genericEyebrow"></div>
+      <h1 id="genericTitle"></h1>
+      <p>Pendiente de definir y cargar datos.</p>
+    </div>
+    <div class="placeholder-box">
+      <div class="icon">🛠</div>
+      <div class="msg">Sección en construcción</div>
+      <div id="genericMsg"></div>
+    </div>
+  </section>
+
+  <!-- ============ PÁGINA GENÉRICA CON LISTA DE SUB-ÍTEMS (todos pendientes) ============ -->
+  <section class="page" id="page-generic-items">
+    <div class="hero">
+      <div class="hero-eyebrow" id="itemsEyebrow"></div>
+      <h1 id="itemsTitle"></h1>
+      <p id="itemsDesc">Selecciona un indicador para consultar su información.</p>
+    </div>
+    <div class="item-grid" id="itemsGrid"></div>
+  </section>
+
+  <!-- ============ DETALLE DE INDICADOR: Cobertura / Presupuesto / Caracterización / Ficha ============ -->
+  <section class="page" id="page-kpi-detail">
+    <div class="hero">
+      <div class="hero-eyebrow" id="kpiDetailEyebrow">KPIs</div>
+      <h1 id="kpiDetailTitle"></h1>
+      <p id="kpiDetailDesc"></p>
+    </div>
+    <div class="toggle-bar">
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btn-kpi-cobertura" onclick="selectKpiTab('cobertura')">Cobertura</button>
+        <button class="toggle-btn" id="btn-kpi-presupuesto" onclick="selectKpiTab('presupuesto')">Presupuesto</button>
+        <button class="toggle-btn" id="btn-kpi-caracterizacion" onclick="selectKpiTab('caracterizacion')">Caracterización</button>
+        <button class="toggle-btn" id="btn-kpi-ficha" onclick="selectKpiTab('ficha')">Ficha del indicador</button>
+      </div>
+    </div>
+    <div id="kpiDetailContent"></div>
+  </section>
+
+  <!-- ============ KPIS > PROTECCIÓN SOCIAL ============ -->
+  <section class="page" id="page-kpis-proteccion-social">
+    <div class="hero">
+      <div class="hero-eyebrow">KPIs · Protección Social e Inclusión Económica</div>
+      <h1>Indicadores de protección social</h1>
+      <p>Elige el componente que quieres consultar. Dentro de cada componente encontrarás su indicador asociado.</p>
+    </div>
+    <div class="item-grid" id="coberturas12Grid"></div>
+  </section>
+
+  <!-- ============ KPIS > PROTECCIÓN SOCIAL > detalle de una cobertura (Cobertura / Presupuesto / Caracterización) ============ -->
+  <section class="page" id="page-cobertura-detail">
+    <div class="hero">
+      <div class="hero-eyebrow">KPIs · Protección Social e Inclusión Económica</div>
+      <h1 id="covTitle"></h1>
+      <p id="covDesc"></p>
+    </div>
+    <div class="toggle-bar">
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btn-cov-cobertura" onclick="selectCovTab('cobertura')">Cobertura</button>
+        <button class="toggle-btn" id="btn-cov-presupuesto" onclick="selectCovTab('presupuesto')">Presupuesto</button>
+        <button class="toggle-btn" id="btn-cov-caracterizacion" onclick="selectCovTab('caracterizacion')">Caracterización</button>
+        <button class="toggle-btn" id="btn-cov-ficha" onclick="selectCovTab('ficha')">Ficha del indicador</button>
+      </div>
+    </div>
+    <div id="covContent"></div>
+  </section>
+
+  <!-- ============ KPIS > PROTECCIÓN SOCIAL > Transferencias monetarias (vista completa, 9 programas) ============ -->
+  <section class="page" id="page-kpis-transferencias">
+    <div class="hero">
+      <div class="hero-eyebrow">KPIs · Protección Social e Inclusión Económica · Transferencias monetarias</div>
+      <h1>Coberturas de transferencias monetarias no contributivas</h1>
+      <p>Beneficiarios y presupuesto ejecutado de los 9 programas de protección social no contributiva.</p>
+      <div class="hero-chips">
+        <div class="hero-chip">Fuente: <strong>MTDH · Subsecretaría de Gestión de Datos y Estudios</strong></div>
+        <div class="hero-chip">Programas: <strong>9</strong></div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-field">
+        <label for="dateFrom">Desde</label>
+        <input type="month" id="dateFrom" min="2023-11" max="2026-07" value="2023-11">
+      </div>
+      <div class="filter-field">
+        <label for="dateTo">Hasta</label>
+        <input type="month" id="dateTo" min="2023-11" max="2026-07" value="2026-07">
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-apply" onclick="applyDateFilter()">Aplicar filtro</button>
+        <button class="btn btn-reset" onclick="resetDateFilter()">Restablecer</button>
+      </div>
+      <div class="filter-status" id="filterStatus">Mostrando: acumulado histórico (nov 2023 – jul 2026)</div>
+      <div class="filter-warning" id="filterWarning">Solo hay datos reales para dos cortes: el acumulado histórico completo (nov 2023–jul 2026) o el año en curso (ene–jul 2026). Ajusta el rango a uno de esos dos periodos, o usa los atajos.</div>
+    </div>
+    <div class="filter-chips">
+      <button class="chip-btn" onclick="setDateRange('2023-11','2026-07')">Todo el periodo (nov 2023 – jul 2026)</button>
+      <button class="chip-btn" onclick="setDateRange('2026-01','2026-07')">Año en curso (ene – jul 2026)</button>
+    </div>
+
+    <div class="ind-grid" id="coberturasGrid"></div>
+
+    <div class="total-bar">
+      <div class="label" id="totalLabel">Presupuesto ejecutado total (nov 2023 – jul 2026)</div>
+      <div class="value" id="totalValue">USD 4.234,5 millones</div>
+    </div>
+    <div class="source-note">Fuente: Ministerio de Trabajo y Desarrollo Humano · Subsecretaría de Gestión de Datos y Estudios · datos del corte a julio 2026. No hay desagregación mensual real todavía; el filtro selecciona entre los dos cortes disponibles.</div>
+  </section>
+
+  <!-- ============ KPIS > CDH Y MOVILIDAD ============ -->
+  <section class="page" id="page-kpis-cdh-movilidad">
+    <div class="hero">
+      <div class="hero-eyebrow">KPIs · CDH y Movilidad</div>
+      <h1>Crédito de Desarrollo Humano y Movilidad Social</h1>
+      <p>Anticipo de transferencias del Bono de Desarrollo Humano para financiar, impulsar y fortalecer emprendimientos productivos de sus beneficiarios. Programa activo desde 2007.</p>
+    </div>
+
+    <div id="cdhFicha" style="margin-bottom:26px;"></div>
+
+    <div class="section-lbl">Crédito de Desarrollo Humano</div>
+    <div class="ind-grid">
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Modalidad · 12 meses</div>
+          <div class="ind-nombre">Anticipo de 12 cuotas mensuales del BDH</div>
+          <div class="ind-metric-row">
+            <span class="ind-metric-label">Monto</span>
+            <span class="ind-metric-value money">USD 660</span>
+          </div>
+        </div>
+        <div class="ind-footer"><span class="badge-ok">● Dato real</span></div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Modalidad · 24 meses</div>
+          <div class="ind-nombre">Anticipo de 24 cuotas mensuales del BDH</div>
+          <div class="ind-metric-row">
+            <span class="ind-metric-label">Monto</span>
+            <span class="ind-metric-value money">USD 1.320</span>
+          </div>
+        </div>
+        <div class="ind-footer"><span class="badge-ok">● Dato real</span></div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Requisitos y límites</div>
+          <div class="ind-nombre">Acceso al crédito</div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Requisito previo</span><span class="ind-metric-value" style="font-size:12px;">Ser beneficiario BDH + 16h de capacitación</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Máximo</span><span class="ind-metric-value">4 créditos</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Canal</span><span class="ind-metric-value" style="font-size:12px;">Banca pública</span></div>
+        </div>
+        <div class="ind-footer"><span class="badge-ok">● Dato real</span></div>
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <div class="label">Personas que transitaron fuera de pobreza / pobreza extrema (nov 2023 – jul 2026)</div>
+      <div class="value">10.950</div>
+    </div>
+    <div class="source-note">Fuente: Ministerio de Trabajo y Desarrollo Humano · Subsecretaría de Gestión de Datos y Estudios. Resultado calculado por cruce del padrón de beneficiarios de CDH (nov 2023–jul 2026) con el Registro Social Métrica 2025.</div>
+
+    <div class="section-lbl" style="margin-top:30px;">Movilidad social</div>
+    <div class="placeholder-box">
+      <div class="icon">🛠</div>
+      <div class="msg">Sección en construcción</div>
+      <div>Aún no hay indicadores de movilidad social cargados en el portal.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dashboard-footer">
+  <strong>Ministerio de Trabajo y Desarrollo Humano</strong> · Subsecretaría de Gestión de Datos y Estudios · Portal de Indicadores
+</footer>
+
+<script>
+// ---------- Datos reales (PDF: Datos para la Gestión y Protección Social) ----------
+const coberturas = {
+  anual: {
+    label: "Acumulado histórico ejecutado, noviembre 2023 – julio 2026.",
+    totalLabel: "Presupuesto ejecutado total (nov 2023 – jul 2026)",
+    total: "USD 4.234,5 millones",
+    programas: [
+      { name:"Bono de Desarrollo Humano (BDH)", users:564380, budget:"1.193,2 millones" },
+      { name:"Bono de Desarrollo Humano con Componente Variable (BDHV)", users:406846, budget:"902,2 millones" },
+      { name:"Bono 1000 Días", users:176119, budget:"301,4 millones" },
+      { name:"Pensión Mis Mejores Años", users:307381, budget:"1.105,2 millones" },
+      { name:"Pensión Toda Una Vida", users:74121, budget:"276,8 millones" },
+      { name:"Bono Joaquín Gallegos Lara", users:49004, budget:"427,8 millones" },
+      { name:"Bono de Orfandad por Femicidio", users:432, budget:"1,9 millones" },
+      { name:"Cobertura de Contingencias", users:5111, budget:"2,2 millones" },
+      { name:"Bono de Contingencia Eventos Origen Natural (BCENA)", users:86696, budget:"23,4 millones" }
+    ]
+  },
+  mensual: {
+    label: "Corte devengado más reciente disponible: enero – julio 2026 (dato real más granular; aún no hay desagregación mes a mes).",
+    totalLabel: "Presupuesto devengado (ene – jul 2026)",
+    total: "USD 800,1 millones",
+    programas: [
+      { name:"Bono de Desarrollo Humano (BDH)", users:564380, budget:"209,8 millones" },
+      { name:"Bono de Desarrollo Humano con Componente Variable (BDHV)", users:406846, budget:"175,3 millones" },
+      { name:"Bono 1000 Días", users:176119, budget:"65,9 millones" },
+      { name:"Pensión Mis Mejores Años", users:307381, budget:"202,3 millones" },
+      { name:"Pensión Toda Una Vida", users:74121, budget:"50,1 millones" },
+      { name:"Bono Joaquín Gallegos Lara", users:49004, budget:"83 millones" },
+      { name:"Bono de Orfandad por Femicidio", users:432, budget:"0,5 millones" },
+      { name:"Cobertura de Contingencias", users:1089, budget:"0,5 millones" },
+      { name:"Bono de Contingencia Eventos Origen Natural (BCENA)", users:43357, budget:"12,3 millones" }
+    ]
+  }
+};
+
+
+// ---------- Fichas técnicas de indicadores (matriz institucional) ----------
+const kpiMetadata = {
+  "1": {
+    "nombre": "Número de exservidores y extrabajadores jubilados compensados económicamente",
+    "queMide": "El volumen total de personas exservidores  y extrabajadores de la Función Ejecutiva y otras funciones del Estado creadas por la Constitución o la Ley  del (PGE) que efectivamente recibieron el pago o la transferencia de su compensación por jubilación.",
+    "decision": "Cumplir con la compensación jubilar",
+    "formula": "Sumatoria de ex servidores y ex trabajadores jubilados compensados económicamente.",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "TRIMESTRAL",
+    "desagregacion": "NACIONAL",
+    "sistema": "Base de Datos",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "REQUIERE VALIDACIÓN",
+    "prioridad": "MEDIA",
+    "estado": "DISPONIBLE",
+    "responsable": "Gerente Proyecto Gestión del Subsistema de Empleo en el Servicio Público",
+    "validacion": "Subsecretario de Fortalecimiento del Servicio Público",
+    "observacion": "Su ejecución está sujeta a la disponibilidad presupuestaria y al cronograma de pagos emitidos por el Ministerio de Economía y Finanzas (MEF), así como a la gestión de las instituciones ejecutoras de la Función Ejecutiva y otras funciones del Estado creadas por la Constitución o la Ley.",
+    "fuente": "",
+    "lugar": "KPIS-TRABAJO-JUBILADOS"
+  },
+  "2": {
+    "nombre": "Número de contratos de trabajo registrados a nivel nacional",
+    "queMide": "Validar  el incremento y decremento mes por mes del registro de los trabajadores en el Sistema Único de Trabajo (SUT) según lo establecido en el Acuerdo Ministerial Nro. MDT-2023-140, para garantizar el soporte documental y técnico para el proceso de inspecciones del trabajo",
+    "decision": "Permite identificar variaciones, tendencias e inconsistencias en el registro de contratos de trabajo para fortalecer la toma de decisiones, el control de obligaciones laborales y la planificación de las inspecciones del trabajo.",
+    "formula": "Sumatoria de contratos nuevos registrados en el año.",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "NACIONAL",
+    "sistema": "SUT - Sistema Único de Trabajo",
+    "recurso": "SISTEMA",
+    "acceso": "RESTRINGIDO",
+    "calidad": "REQUIERE VALIDACIÓN",
+    "prioridad": "MEDIA",
+    "estado": "DISPONIBLE",
+    "responsable": "Directora de Control, Inspecciones y Coactivas",
+    "validacion": "Subsecretaria de Trabajo",
+    "observacion": "La información de los contratos de trabajo registrada en el Sistema Único de Trabajo (SUT) es de naturaleza transaccional y se actualiza continuamente conforme a las acciones realizadas por los empleadores (registro, modificación, legalización, terminación u otras operaciones). En virtud de esta característica, los datos reportados pueden presentar diferencias entre distintos cortes de información o respecto de cifras acumuladas, por cuanto corresponden al estado de la base de datos al momento de su consulta y extracción.",
+    "fuente": "",
+    "lugar": "KPIS-TRABAJO-Contratos"
+  },
+  "3": {
+    "nombre": "Número de iniciativas de fortalecimiento económico de los pueblos y nacionalidades favorables",
+    "queMide": "Define el número de subproyectos que fueron aprobados en el comité de selección para recibir financiamiento a través del proyecto de inversión denominado “Desarrollo Integral de Pueblos y Nacionalidades; Afroecuatorianos y Montubios del Ecuador”",
+    "decision": "Evaluar el cumplimiento de las metas del proyecto de inversión, determinar la necesidad de nuevas convocatorias, evaluar la cobertura que tiene el proyecto de inversión a nivel nacional para los PIAMs",
+    "formula": "Sumatoria de los subproyectos aprobados en cada una de las 4 líneas de acción.\n\n4 líneas de acción:\n- Obtención de patentes, registros o certificaciones.\n- Fortalecimiento de infraestructura productiva.\n- Iniciativas productivas de economía popular y solidaria.\n- Dotación de insumos, materiales o equipamiento.",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "SEMESTRAL",
+    "desagregacion": "PROVINCIAL",
+    "sistema": "NO DISPONE",
+    "recurso": "ARCHIVO EXCEL/CSV",
+    "acceso": "INSTITUCIONAL",
+    "calidad": "REQUIERE VALIDACIÓN",
+    "prioridad": "MEDIA",
+    "estado": "REQUIERE ACTUALIZACIÓN",
+    "responsable": "Dirección de Desarrollo de Proyectos a Comunas, Comunidades, Pueblos y Nacionalidades",
+    "validacion": "Dirección de Desarrollo de Proyectos a Comunas, Comunidades, Pueblos y Nacionalidades",
+    "observacion": "La información se carga de forma manual por lo que puede existir un mayor margen de error",
+    "fuente": "",
+    "lugar": "KPIS-PUEBLOS-INICIATIVAS ECONOMICAS"
+  },
+  "4": {
+    "nombre": "Porcentaje de resoluciones emitidas para comunas y comunidades, pueblos, nacionalidades, fundaciones y organizaciones sin fines de lucro",
+    "queMide": "Define el porcentaje de resoluciones emitidos que han sido efectivamente atendidos, en relación con los procesos realizados para los pueblos y nacionalidades, respecto del total de trámites recibidos por las organizaciones de los pueblos indígenas, afroecuatorianos y montubios (PIAM).",
+    "decision": "Evaluar la eficacia de la atención de los trámites, implementar una mejora al proceso para ser mas eficiente, identificar retrasos o acumulación de trámites",
+    "formula": "Sumatoria de resoluciones emitidas durante un periodo de tiempo determinado relacionados a organizaciones de los PIAM / Suma total de los procesos que requieren emisión de resolución a favor de las organizaciones de los PIAM. \n\n\nNota: Para el cálculo del indicador se consideran únicamente las resoluciones emitidas dentro del mismo periodo de medición, excluyendo trámites rezagados de periodos anteriores.",
+    "unidad": "Porcentaje",
+    "tipo": "PRODUCTO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PROVINCIAL",
+    "sistema": "NO DISPONE",
+    "recurso": "ARCHIVO EXCEL/CSV",
+    "acceso": "INSTITUCIONAL",
+    "calidad": "REQUIERE VALIDACIÓN",
+    "prioridad": "MEDIA",
+    "estado": "REQUIERE ACTUALIZACIÓN",
+    "responsable": "Dirección de Registro de Comunidades, Pueblos, Nacionalidades, Fundaciones y Organizaciones sin Fines de Lucro.",
+    "validacion": "Dirección de Registro de Comunidades, Pueblos, Nacionalidades, Fundaciones y Organizaciones sin Fines de Lucro.",
+    "observacion": "La información se carga de forma manual por lo que puede existir un mayor margen de error",
+    "fuente": "",
+    "lugar": "KPIS-PUEBLOS-RESOLUCIONES"
+  },
+  "5": {
+    "nombre": "Número de beneficiarios del servicio de desarrollo infantil",
+    "queMide": "Las personas que acceden al servicio de desarrollo infantil",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PROVINCIAL",
+    "sistema": "SISTEMA INTEGRADO DE INFORMACIÒN DEL MINISTERIO DE TRABAJO Y DESARROLLO HUMANO (SIIMTDH)",
+    "recurso": "SISTEMA",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretarías del Viceministerio de Desarrollo Social",
+    "validacion": "Subsecretarías del Viceministerio de Desarrollo Social, Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Sistema Integral de Información del Ministerio de Trabajo y Desarrollo Humano (SIIMTDH)",
+    "lugar": "KPIS-PROTECCION SOCIALE INCLUSION ECONOMICA-COBERTURA DE DESARROLLOINFANTIL INTEGRAL"
+  },
+  "6": {
+    "nombre": "Número de beneficiarios del servicio de protección especial",
+    "queMide": "Las personas que acceden al servicio de protección especial",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PROVINCIAL",
+    "sistema": "SISTEMA INTEGRADO DE INFORMACIÒN DEL MINISTERIO DE TRABAJO Y DESARROLLO HUMANO (SIIMTDH)",
+    "recurso": "SISTEMA",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretarías del Viceministerio de Desarrollo Social",
+    "validacion": "Subsecretarías del Viceministerio de Desarrollo Social, Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Sistema Integral de Información del Ministerio de Trabajo y Desarrollo Humano (SIIMTDH)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "7": {
+    "nombre": "Número de beneficiarios del servicio a personas con discapacidad",
+    "queMide": "Las personas que acceden al servicio a personas con discapacidad",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "SISTEMA INTEGRADO DE INFORMACIÒN DEL MINISTERIO DE TRABAJO Y DESARROLLO HUMANO (SIIMTDH)",
+    "recurso": "SISTEMA",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretarías del Viceministerio de Desarrollo Social",
+    "validacion": "Subsecretarías del Viceministerio de Desarrollo Social, Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Sistema Integral de Información del Ministerio de Trabajo y Desarrollo Humano (SIIMTDH)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "8": {
+    "nombre": "Número de beneficiarios del servicio a personas adultas mayores",
+    "queMide": "Las personas que acceden al servicio de personas adultas mayores",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "SISTEMA INTEGRADO DE INFORMACIÒN DEL MINISTERIO DE TRABAJO Y DESARROLLO HUMANO (SIIMTDH)",
+    "recurso": "SISTEMA",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretarías del Viceministerio de Desarrollo Social",
+    "validacion": "Subsecretarías del Viceministerio de Desarrollo Social, Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Sistema Integral de Información del Ministerio de Trabajo y Desarrollo Humano (SIIMTDH)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "9": {
+    "nombre": "Número de beneficiarios del Bono de Desarrollo Humano",
+    "queMide": "Las personas que acceden al Bono de Desarrollo Humano",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "10": {
+    "nombre": "Número de beneficiarios del BDH con Componente Variable",
+    "queMide": "Las personas que acceden al  BDH con Componente Variable",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "11": {
+    "nombre": "Número de beneficiarios del Bono 1000 Días",
+    "queMide": "Las personas que acceden al  Bono 1000 días",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "12": {
+    "nombre": "Número de beneficiarios del Crédito de Desarrollo Humano",
+    "queMide": "Las personas que acceden al Crédito de Desarrollo Humano",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "ARCHIVO EXCEL/CSV",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Emprendimientos y Gestión del Conocimiento,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Emprendimientos y Gestión del Conocimiento,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC) y Subsecreatría de Emprendiemientos y Gestión del Conocimiento (SEGC)",
+    "lugar": "KPIS-CDH y Movilidad"
+  },
+  "13": {
+    "nombre": "Número de beneficiarios del Bono Joaquín Gallegos Lara",
+    "queMide": "Las personas que acceden al Bono Joaquín Gallegos Lara",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "14": {
+    "nombre": "Número de beneficiarios de la Pensión Toda una vida",
+    "queMide": "Las personas que acceden a la Pensión Toda una vida",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "15": {
+    "nombre": "Número de beneficiarios de la Pensión Mis Mejores Años",
+    "queMide": "Las personas que acceden a la Pensión Mis Mejores Años",
+    "decision": "Fortalecer los servicios que brinda el Ministerio",
+    "formula": "Sumatoria de las personas beneficiarias",
+    "unidad": "Número",
+    "tipo": "RESULTADO",
+    "periodicidad": "MENSUAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "BASES DE DATOS DE USUARIOS HABILITADOS AL PAGO DE BONOS Y PENSIONES",
+    "recurso": "BASE DE DATOS",
+    "acceso": "RESTRINGIDO",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "validacion": "Subsecretaría de Aseguramiento No Contributivo, Contingencias y Operaciones,  Subsecretaría de Gestión de Datos y Estudios",
+    "observacion": "",
+    "fuente": "Base de datos de usuarios habilitados al pago de bonos y pensiones - Subsecretaria de Aseguramiento no Contributivo (SANC)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  },
+  "16": {
+    "nombre": "Porcentaje de alertas gestionada en el SUUSEN",
+    "queMide": "Relación porcentual entre el número total de alertas gestionadas vencidas; en relación al total de alertas generadas vencidas",
+    "decision": "Identificar brechas y retrasos en la atención de alertas, priorizar territorios, tipos de alerta y entidades responsables, y fortalecer la coordinación interinstitucional.",
+    "formula": "Sumatoria de las alertas con gestión vencidas / Total de alertas generadas vencidas",
+    "unidad": "Porcentaje",
+    "tipo": "RESULTADO",
+    "periodicidad": "TRIMESTRAL",
+    "desagregacion": "PARROQUIAL",
+    "sistema": "SISTEMA UNIFICADO Y UNIVERSAL DE SEGUIMIENTO NOMINAL",
+    "recurso": "BASE DE DATOS",
+    "acceso": "INSTITUCIONAL",
+    "calidad": "ALTA",
+    "prioridad": "ALTA",
+    "estado": "DISPONIBLE",
+    "responsable": "Subsecretaría de Gestión de Datos y Estudios y Coordinación General de Tecnologías de la Información y Comunicación",
+    "validacion": "Subsecretaría de Gestión de Datos y Estudios y Coordinación General de Tecnologías de la Información y Comunicación",
+    "observacion": "Se realiza un reporte trimestral para presentar los hallazgos importantes",
+    "fuente": "Sistema Unificado y Universal de Seguimiento Nominal (SUUSEN)",
+    "lugar": "KPIS-PROTECCION SOCIAL E INCLUSION ECONOMICA"
+  }
+};
+
+function escHtml(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'
+  })[ch]);
+}
+
+function richText(value){
+  return escHtml(value || 'No especificado').replace(/\n/g, '<br>');
+}
+
+function badgeClass(value){
+  const v = String(value || '').toUpperCase();
+  return (v === 'ALTA' || v === 'DISPONIBLE' || v === 'SÍ') ? 'badge-ok' : 'badge-pend';
+}
+
+function renderKpiFicha(registro){
+  const m = kpiMetadata[String(registro)];
+  if(!m) return '';
+
+  const source = m.fuente || m.sistema || 'No especificada';
+  const obs = m.observacion
+    ? `<div class="ind-card" style="margin-top:16px;">
+         <div class="ind-stripe"></div>
+         <div class="ind-body">
+           <div class="ind-tag">Nota metodológica / operativa</div>
+           <div class="ind-nombre">Observación</div>
+           <div style="font-size:12.5px;color:var(--subtexto);line-height:1.55;">${richText(m.observacion)}</div>
+         </div>
+       </div>`
+    : '';
+
+  return `
+    <div class="section-lbl">Ficha del indicador</div>
+
+    <div class="ind-grid" style="margin-bottom:16px;">
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Definición conceptual</div>
+          <div class="ind-nombre">¿Qué mide?</div>
+          <div style="font-size:12.5px;color:var(--subtexto);line-height:1.55;">${richText(m.queMide)}</div>
+        </div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Utilidad para la gestión</div>
+          <div class="ind-nombre">¿Para qué sirve?</div>
+          <div style="font-size:12.5px;color:var(--subtexto);line-height:1.55;">${richText(m.decision)}</div>
+        </div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Metodología</div>
+          <div class="ind-nombre">Definición / forma de cálculo</div>
+          <div style="font-size:12.5px;color:var(--subtexto);line-height:1.55;">${richText(m.formula)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ind-grid">
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Características</div>
+          <div class="ind-nombre">Medición</div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Unidad</span><span class="ind-metric-value" style="font-size:12px;text-align:right;">${escHtml(m.unidad || 'No especificada')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Tipo</span><span class="ind-metric-value" style="font-size:12px;text-align:right;">${escHtml(m.tipo || 'No especificado')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Periodicidad</span><span class="ind-metric-value" style="font-size:12px;text-align:right;">${escHtml(m.periodicidad || 'No especificada')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Desagregación</span><span class="ind-metric-value" style="font-size:12px;text-align:right;">${escHtml(m.desagregacion || 'No especificada')}</span></div>
+        </div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Origen del dato</div>
+          <div class="ind-nombre">Fuente</div>
+          <div style="font-size:12.5px;color:var(--subtexto);line-height:1.5;margin-bottom:8px;">${richText(source)}</div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Sistema / archivo</span><span class="ind-metric-value" style="font-size:11.5px;text-align:right;max-width:62%;">${escHtml(m.sistema || 'No especificado')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Tipo de recurso</span><span class="ind-metric-value" style="font-size:12px;text-align:right;">${escHtml(m.recurso || 'No especificado')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Acceso</span><span class="ind-metric-value" style="font-size:12px;text-align:right;">${escHtml(m.acceso || 'No especificado')}</span></div>
+        </div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-stripe"></div>
+        <div class="ind-body">
+          <div class="ind-tag">Gestión y disponibilidad</div>
+          <div class="ind-nombre">Estado de la información</div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Calidad del dato</span><span class="${badgeClass(m.calidad)}">${escHtml(m.calidad || 'No especificada')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Prioridad dashboard</span><span class="${badgeClass(m.prioridad)}">${escHtml(m.prioridad || 'No especificada')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Disponibilidad</span><span class="${badgeClass(m.estado)}">${escHtml(m.estado || 'No especificada')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Genera</span><span class="ind-metric-value" style="font-size:10.8px;text-align:right;max-width:68%;">${escHtml(m.responsable || 'No especificado')}</span></div>
+          <div class="ind-metric-row"><span class="ind-metric-label">Valida</span><span class="ind-metric-value" style="font-size:10.8px;text-align:right;max-width:68%;">${escHtml(m.validacion || 'No especificado')}</span></div>
+        </div>
+      </div>
+    </div>
+    ${obs}
+  `;
+}
+
+let currentKpiRegistro = null;
+let currentKpiArea = null;
+
+function renderKpiDetail(registro, area){
+  const m = kpiMetadata[String(registro)];
+  if(!m) return;
+  currentKpiRegistro = registro;
+  currentKpiArea = area;
+  document.getElementById('kpiDetailEyebrow').textContent = 'KPIs · ' + area;
+  document.getElementById('kpiDetailTitle').textContent = m.nombre;
+  document.getElementById('kpiDetailDesc').textContent = m.queMide;
+  selectKpiTab('cobertura');
+}
+
+function selectKpiTab(tab){
+  ['cobertura','presupuesto','caracterizacion','ficha'].forEach(t => {
+    document.getElementById('btn-kpi-' + t).classList.toggle('active', t === tab);
+  });
+  const el = document.getElementById('kpiDetailContent');
+  const m = kpiMetadata[String(currentKpiRegistro)];
+  if(!m) return;
+
+  if(tab === 'ficha'){
+    el.innerHTML = renderKpiFicha(currentKpiRegistro);
+    return;
+  }
+
+  if(tab === 'presupuesto'){
+    el.innerHTML = `
+      <div class="toggle-bar">
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn-kpibudget-gobierno" onclick="selectKpiBudgetPeriod('gobierno')">Periodo de gobierno</button>
+          <button class="toggle-btn" id="btn-kpibudget-fiscal" onclick="selectKpiBudgetPeriod('fiscal')">Año fiscal</button>
+        </div>
+      </div>
+      <div id="kpiBudgetContent"></div>`;
+    selectKpiBudgetPeriod('gobierno');
+    return;
+  }
+
+  if(tab === 'caracterizacion'){
+    el.innerHTML = `<div class="placeholder-box"><div class="icon">🛠</div><div class="msg">Caracterización en construcción</div><div>Aún no hay resultados de caracterización cargados para este indicador. La ficha técnica declara una desagregación disponible a nivel <strong>${escHtml(m.desagregacion || 'no especificado')}</strong>.</div></div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="placeholder-box"><div class="icon">🛠</div><div class="msg">Cobertura en construcción</div><div>La ficha del indicador está disponible, pero aún no se ha cargado una serie o valor de cobertura para este indicador.</div></div>`;
+}
+
+function selectKpiBudgetPeriod(periodo){
+  const gov = document.getElementById('btn-kpibudget-gobierno');
+  const fis = document.getElementById('btn-kpibudget-fiscal');
+  if(gov) gov.classList.toggle('active', periodo === 'gobierno');
+  if(fis) fis.classList.toggle('active', periodo === 'fiscal');
+  const el = document.getElementById('kpiBudgetContent');
+  if(!el) return;
+  const label = periodo === 'gobierno' ? 'periodo de gobierno' : 'año fiscal';
+  el.innerHTML = `<div class="placeholder-box"><div class="icon">🛠</div><div class="msg">Presupuesto en construcción</div><div>Aún no hay información presupuestaria por ${label} cargada para este indicador.</div></div>`;
+}
+
+
+function fmtInt(n){ return n.toLocaleString('es-EC'); }
+
+function renderCoberturas(periodo){
+  const d = coberturas[periodo];
+  const grid = document.getElementById('coberturasGrid');
+  if(!grid) return;
+  const maxUsers = Math.max(...d.programas.map(p=>p.users), 1);
+  grid.innerHTML = d.programas.map(p => `
+    <div class="ind-card">
+      <div class="ind-stripe"></div>
+      <div class="ind-body">
+        <div class="ind-tag">Programa · Transferencia no contributiva</div>
+        <div class="ind-nombre">${p.name}</div>
+        <div class="ind-metric-row">
+          <span class="ind-metric-label">Beneficiarios</span>
+          <span class="ind-metric-value">${fmtInt(p.users)}</span>
+        </div>
+        <div class="ind-metric-row">
+          <span class="ind-metric-label">Ejecutado</span>
+          <span class="ind-metric-value money">USD ${p.budget}</span>
+        </div>
+        <div class="ind-bar-track"><div class="ind-bar-fill" style="width:${(p.users/maxUsers*100).toFixed(1)}%"></div></div>
+      </div>
+      <div class="ind-footer"><span class="badge-ok">● Dato real</span></div>
+    </div>
+  `).join('');
+  document.getElementById('totalLabel').textContent = d.totalLabel;
+  document.getElementById('totalValue').textContent = d.total;
+}
+
+// ---------- Filtro de fechas (Transferencias monetarias, vista completa) ----------
+const PERIOD_MIN = '2023-11', PERIOD_MAX = '2026-07';
+const YTD_MIN = '2026-01', YTD_MAX = '2026-07';
+
+function applyDateFilter(){
+  const from = document.getElementById('dateFrom').value;
+  const to = document.getElementById('dateTo').value;
+  const warn = document.getElementById('filterWarning');
+  const status = document.getElementById('filterStatus');
+  if(from === PERIOD_MIN && to === PERIOD_MAX){
+    warn.style.display = 'none';
+    renderCoberturas('anual');
+    status.innerHTML = 'Mostrando: <b>acumulado histórico (nov 2023 – jul 2026)</b>';
+  } else if(from === YTD_MIN && to === YTD_MAX){
+    warn.style.display = 'none';
+    renderCoberturas('mensual');
+    status.innerHTML = 'Mostrando: <b>año en curso, devengado (ene – jul 2026)</b>';
+  } else {
+    warn.style.display = 'block';
+  }
+}
+
+function resetDateFilter(){
+  document.getElementById('dateFrom').value = PERIOD_MIN;
+  document.getElementById('dateTo').value = PERIOD_MAX;
+  applyDateFilter();
+}
+
+function setDateRange(from, to){
+  document.getElementById('dateFrom').value = from;
+  document.getElementById('dateTo').value = to;
+  applyDateFilter();
+}
+
+// ---------- Indicadores de Protección Social definidos en la matriz ----------
+// disponible:true → tiene datos reales en el portal. disponible:false → la ficha técnica existe, pero aún no hay serie/cifra cargada.
+const coberturas12 = [
+  { n:1, slug:'dii', label:'Cobertura Desarrollo Infantil Integral (DII)', disponible:false, registro:5 },
+  { n:2, slug:'pam', label:'Cobertura Personas Adultas Mayores (PAM)', disponible:false, registro:8 },
+  { n:3, slug:'pcd', label:'Cobertura Personas con Discapacidad (PCD)', disponible:false, registro:7 },
+  { n:4, slug:'pe', label:'Cobertura Protección Especial (PE)', disponible:false, registro:6 },
+  { n:5, slug:'bdh', label:'Cobertura Bono de Desarrollo Humano (BDH)', disponible:true, programa:'Bono de Desarrollo Humano (BDH)', registro:9 },
+  { n:6, slug:'bdv', label:'Cobertura BDH con Componente Variable (BDV)', disponible:true, programa:'Bono de Desarrollo Humano con Componente Variable (BDHV)', registro:10 },
+  { n:7, slug:'1000dias', label:'Cobertura Bono 1000 Días', disponible:true, programa:'Bono 1000 Días', registro:11 },
+  { n:8, slug:'bjgl', label:'Cobertura Bono Joaquín Gallegos Lara (BJGL)', disponible:true, programa:'Bono Joaquín Gallegos Lara', registro:13 },
+  { n:9, slug:'ptuv', label:'Cobertura Pensión Toda Una Vida (PTUV)', disponible:true, programa:'Pensión Toda Una Vida', registro:14 },
+  { n:10, slug:'pmma', label:'Cobertura Pensión Mis Mejores Años (PMMA)', disponible:true, programa:'Pensión Mis Mejores Años', registro:15 },
+  { n:11, slug:'alertas-suusen', label:'Alertas SUUSEN', disponible:false, registro:16 }
+];
+
+function renderCoberturas12(){
+  const grid = document.getElementById('coberturas12Grid');
+  if(!grid) return;
+  grid.innerHTML = coberturas12.map(c => {
+    const badge = '<span class="badge-pend">● 1 indicador</span>';
+    return `<div class="item-card" onclick="nav('proteccion-${c.slug}')" style="cursor:pointer;">
+      <div class="item-name">${c.n}. ${c.label}</div>
+      ${badge}
+    </div>`;
+  }).join('');
+}
+
+// ---------- Detalle de una cobertura: 3 pestañas (Cobertura / Presupuesto / Caracterización) ----------
+let currentCovSlug = null;
+
+function renderCoberturaDetail(slug){
+  currentCovSlug = slug;
+  const c = coberturas12.find(x => x.slug === slug);
+  const m = kpiMetadata[String(c.registro)];
+  document.getElementById('covTitle').textContent = m ? m.nombre : c.label;
+  document.getElementById('covDesc').textContent = m ? m.queMide : '';
+  selectCovTab('cobertura');
+}
+
+function selectCovTab(tab){
+  ['cobertura','presupuesto','caracterizacion','ficha'].forEach(t => {
+    document.getElementById('btn-cov-' + t).classList.toggle('active', t === tab);
+  });
+  const c = coberturas12.find(x => x.slug === currentCovSlug);
+  const m = kpiMetadata[String(c.registro)];
+  const el = document.getElementById('covContent');
+
+  if(tab === 'ficha'){
+    el.innerHTML = renderKpiFicha(c.registro);
+    return;
+  }
+
+  if(tab === 'caracterizacion'){
+    el.innerHTML = `<div class="placeholder-box"><div class="icon">🛠</div><div class="msg">Caracterización en construcción</div><div>Aún no hay resultados de caracterización cargados para este indicador. La ficha técnica declara una desagregación disponible a nivel <strong>${escHtml(m?.desagregacion || 'no especificado')}</strong>.</div></div>`;
+    return;
+  }
+
+  if(tab === 'presupuesto'){
+    el.innerHTML = `
+      <div class="toggle-bar">
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn-covperiodo-gobierno" onclick="selectCovPeriodo('gobierno')">Periodo de gobierno</button>
+          <button class="toggle-btn" id="btn-covperiodo-fiscal" onclick="selectCovPeriodo('fiscal')">Año fiscal 2026</button>
+        </div>
+      </div>
+      <div id="covPresupuestoContent"></div>`;
+    selectCovPeriodo('gobierno');
+    return;
+  }
+
+  if(!c.disponible){
+    el.innerHTML = `<div class="placeholder-box"><div class="icon">🛠</div><div class="msg">Cobertura en construcción</div><div>La ficha del indicador está disponible, pero aún no se ha cargado una serie o valor de cobertura para este indicador.</div></div>`;
+    return;
+  }
+
+  const anual = coberturas.anual.programas.find(p => p.name === c.programa);
+  el.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Beneficiarios</div>
+      <div class="stat-value">${fmtInt(anual.users)}</div>
+      <div class="stat-note">Acumulado nov 2023 – jul 2026. <a onclick="nav('kpis-transferencias')" style="color:var(--azul); cursor:pointer;">Ver los 9 programas juntos →</a></div>
+    </div>`;
+}
+
+function selectCovPeriodo(periodo){
+  const gov = document.getElementById('btn-covperiodo-gobierno');
+  const fis = document.getElementById('btn-covperiodo-fiscal');
+  if(gov) gov.classList.toggle('active', periodo === 'gobierno');
+  if(fis) fis.classList.toggle('active', periodo === 'fiscal');
+  const c = coberturas12.find(x => x.slug === currentCovSlug);
+  const el = document.getElementById('covPresupuestoContent');
+  if(!el) return;
+
+  if(!c.disponible || !c.programa){
+    const label = periodo === 'gobierno' ? 'periodo de gobierno' : 'año fiscal';
+    el.innerHTML = `<div class="placeholder-box"><div class="icon">🛠</div><div class="msg">Presupuesto en construcción</div><div>Aún no hay información presupuestaria por ${label} cargada para este indicador.</div></div>`;
+    return;
+  }
+
+  const p = periodo === 'gobierno'
+    ? coberturas.anual.programas.find(x => x.name === c.programa)
+    : coberturas.mensual.programas.find(x => x.name === c.programa);
+  const label = periodo === 'gobierno' ? 'Ejecutado (nov 2023 – jul 2026)' : 'Devengado (ene – jul 2026)';
+  el.innerHTML = `<div class="stat-card">
+    <div class="stat-label">${label}</div>
+    <div class="stat-value">USD ${p.budget}</div>
+    <div class="stat-note">Programa: ${c.programa}</div>
+  </div>`;
+}
+
+// ---------- Sub-ítems pendientes de cada área (Trabajo, Pueblos, Incentivos Temporales) ----------
+const itemLists = {
+  'kpis-trabajo': {
+    eyebrow:'KPIs · Trabajo', title:'Trabajo',
+    desc:'Selecciona el componente que quieres consultar.',
+    items:[
+      { name:'Jubilados', route:'trabajo-jubilados', badge:'● 1 indicador' },
+      { name:'Contratos', route:'trabajo-contratos', badge:'● 1 indicador' }
+    ]
+  },
+  'trabajo-jubilados': {
+    eyebrow:'KPIs · Trabajo · Jubilados', title:'Jubilados',
+    desc:'Indicador asociado a este componente.',
+    items:[{ name:kpiMetadata['1'].nombre, registro:1, route:'kpi-trabajo-jubilados' }]
+  },
+  'trabajo-contratos': {
+    eyebrow:'KPIs · Trabajo · Contratos', title:'Contratos',
+    desc:'Indicador asociado a este componente.',
+    items:[{ name:kpiMetadata['2'].nombre, registro:2, route:'kpi-trabajo-contratos' }]
+  },
+  'kpis-pueblos': {
+    eyebrow:'KPIs · Pueblos', title:'Pueblos',
+    desc:'Selecciona el componente que quieres consultar.',
+    items:[
+      { name:'Iniciativas Económicas', route:'pueblos-iniciativas', badge:'● 1 indicador' },
+      { name:'Resoluciones', route:'pueblos-resoluciones', badge:'● 1 indicador' }
+    ]
+  },
+  'pueblos-iniciativas': {
+    eyebrow:'KPIs · Pueblos · Iniciativas Económicas', title:'Iniciativas Económicas',
+    desc:'Indicador asociado a este componente.',
+    items:[{ name:kpiMetadata['3'].nombre, registro:3, route:'kpi-pueblos-iniciativas' }]
+  },
+  'pueblos-resoluciones': {
+    eyebrow:'KPIs · Pueblos · Resoluciones', title:'Resoluciones',
+    desc:'Indicador asociado a este componente.',
+    items:[{ name:kpiMetadata['4'].nombre, registro:4, route:'kpi-pueblos-resoluciones' }]
+  },
+  'kpis-cdh-movilidad': {
+    eyebrow:'KPIs · CDH y Movilidad', title:'CDH y Movilidad',
+    desc:'Selecciona el componente que quieres consultar.',
+    items:[
+      { name:'Crédito de Desarrollo Humano', route:'cdh-credito', badge:'● 1 indicador' },
+      { name:'Movilidad social', badge:'● En construcción' }
+    ]
+  },
+  'cdh-credito': {
+    eyebrow:'KPIs · CDH y Movilidad · Crédito de Desarrollo Humano', title:'Crédito de Desarrollo Humano',
+    desc:'Indicador asociado a este componente.',
+    items:[{ name:kpiMetadata['12'].nombre, registro:12, route:'kpi-cdh-beneficiarios' }]
+  },
+  'kpis-incentivos': {
+    eyebrow:'KPIs · Incentivos Temporales', title:'Incentivos Temporales',
+    desc:'Componentes previstos para esta área. Aún no hay indicadores de la matriz asociados.',
+    items:[
+      { name:'Jóvenes en Acción' },
+      { name:'Compensación de combustible' },
+      { name:'Migrantes retornados' }
+    ]
+  }
+};
+
+// Cada cobertura de Protección Social es un componente ya establecido.
+// El indicador de la matriz vive dentro de ese componente.
+coberturas12.forEach(c => {
+  itemLists['proteccion-' + c.slug] = {
+    eyebrow:'KPIs · Protección Social e Inclusión Económica · ' + c.label,
+    title:c.label,
+    desc:'Indicador asociado a este componente.',
+    items:[{ name:kpiMetadata[String(c.registro)].nombre, registro:c.registro, route:'cobertura-' + c.slug }]
+  };
+});
+
+// ---------- Presupuesto: Periodo de gobierno / Año fiscal ----------
+function selectPresupuestoTab(tab){
+  const btnGob = document.getElementById('btn-presupuesto-gobierno');
+  const btnFis = document.getElementById('btn-presupuesto-fiscal');
+  if(btnGob) btnGob.classList.toggle('active', tab === 'gobierno');
+  if(btnFis) btnFis.classList.toggle('active', tab === 'fiscal');
+  const msg = document.getElementById('presupuestoMsg');
+  if(!msg) return;
+  msg.textContent = tab === 'gobierno'
+    ? 'Aún no hay datos de presupuesto por periodo de gobierno cargados en el portal.'
+    : 'Aún no hay datos de presupuesto por año fiscal cargados en el portal.';
+}
+
+function renderItemList(route){
+  const d = itemLists[route];
+  document.getElementById('itemsEyebrow').textContent = d.eyebrow;
+  document.getElementById('itemsTitle').textContent = d.title;
+  document.getElementById('itemsDesc').textContent = d.desc || 'Selecciona un elemento para continuar.';
+  document.getElementById('itemsGrid').innerHTML = d.items.map(item => {
+    const clickable = !!item.route;
+    const click = clickable ? `onclick="nav('${item.route}')" style="cursor:pointer;"` : '';
+    let badge;
+    if(item.badge){
+      const cls = item.badge.includes('En construcción') ? 'badge-pend' : 'badge-pend';
+      badge = `<span class="${cls}">${item.badge}</span>`;
+    } else if(item.registro){
+      badge = '<span class="badge-pend">● Indicador</span>';
+    } else {
+      badge = '<span class="badge-pend">● En construcción</span>';
+    }
+    return `<div class="item-card" ${click}>
+      <div class="item-name">${item.name}</div>
+      ${badge}
+    </div>`;
+  }).join('');
+}
+
+// ---------- KPIs: 5 áreas directas (sin Institucional/Estratégico) ----------
+const ICONS = {
+  familia: '<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="12.5" r="2"/><path d="M3.5 20c0-3.3 2-5.5 4.5-5.5 1.3 0 2.4.6 3.2 1.6"/><path d="M20.5 20c0-3.3-2-5.5-4.5-5.5-1.3 0-2.4.6-3.2 1.6"/><path d="M8.5 20c.3-2.2 1.7-3.6 3.5-3.6s3.2 1.4 3.5 3.6"/>',
+  trabajo: '<path d="M4 15a8 8 0 0 1 16 0"/><rect x="2.5" y="15" width="19" height="2.6" rx="1.2"/><path d="M12 8V5"/><path d="M9 5h6"/><path d="M16.5 19l3.5 3.5M18.7 16.3a2.6 2.6 0 1 1-2.6 2.6"/>',
+  pueblos: '<circle cx="12" cy="6" r="2.2"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M12 8.2V13M12 13l-4.4 2.3M12 13l4.4 2.3"/>',
+  cdhMovilidad: '<rect x="3" y="8" width="13" height="9" rx="2"/><path d="M3 12h13"/><path d="M18 14l3-3 3 3M21 11v8"/>',
+  incentivos: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2"/><path d="M9 3h6M12 3v2"/>'
+};
+
+const kpisAreas = [
+  { key:'proteccion-social', label:'Protección Social e Inclusión Económica', icon:'familia', disponible:true, desc:'Indicadores y coberturas de protección social e inclusión económica.', route:'kpis-proteccion-social' },
+  { key:'trabajo', label:'Trabajo', icon:'trabajo', disponible:false, ficha:true, desc:'Jubilados, contratos y sus fichas técnicas.', route:'kpis-trabajo' },
+  { key:'pueblos', label:'Pueblos', icon:'pueblos', disponible:false, ficha:true, desc:'Iniciativas económicas, resoluciones y sus fichas técnicas.', route:'kpis-pueblos' },
+  { key:'cdh-movilidad', label:'CDH y Movilidad', icon:'cdhMovilidad', disponible:true, desc:'Crédito de Desarrollo Humano y movilidad social.', route:'kpis-cdh-movilidad' },
+  { key:'incentivos', label:'Incentivos Temporales', icon:'incentivos', disponible:false, desc:'Jóvenes en acción, compensación de combustible, migrantes retornados.', route:'kpis-incentivos' }
+];
+
+function renderKpisAreas(){
+  const grid = document.getElementById('kpisAreaGrid');
+  if(!grid) return;
+  grid.innerHTML = kpisAreas.map(a => {
+    const badge = a.disponible
+      ? '<span class="badge-ok">● Disponible</span>'
+      : (a.ficha ? '<span class="badge-pend">● Fichas disponibles</span>' : '<span class="badge-pend">● En construcción</span>');
+    return `<a class="opt-card" href="#/${a.route}">
+      <div class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICONS[a.icon]}</svg></div>
+      <div class="opt-title">${a.label}</div>
+      <div class="opt-desc">${a.desc}</div>
+      <div class="opt-footer">${badge}<span class="opt-arrow">→</span></div>
+    </a>`;
+  }).join('');
+}
+
+// ---------- Menú global (mega-nav) ----------
+function toggleMega(name){
+  const dd = document.getElementById('mega-' + name);
+  const isOpen = dd.classList.contains('open');
+  document.querySelectorAll('.mega-dropdown').forEach(d => d.classList.remove('open'));
+  if(!isOpen) dd.classList.add('open');
+}
+function closeMegaMenus(){
+  document.querySelectorAll('.mega-dropdown').forEach(d => d.classList.remove('open'));
+}
+document.addEventListener('click', (e) => {
+  if(!e.target.closest('.mega-item-wrap')) closeMegaMenus();
+});
+
+// ---------- Navegación por hash ----------
+const routes = {
+  'inicio': { title: 'Portal de Indicadores', crumbs: [] },
+  'pnd': { title: 'PND 2025–2029', crumbs: [['inicio','Inicio']] },
+  'kpis': { title: 'KPIs', crumbs: [['inicio','Inicio']] },
+  'presupuesto': { title: 'Presupuesto', crumbs: [['inicio','Inicio']], presupuestoTab: 'gobierno' },
+  'presupuesto-gobierno': { title: 'Periodo de gobierno', crumbs: [['inicio','Inicio'],['presupuesto','Presupuesto']], presupuestoTab: 'gobierno' },
+  'presupuesto-fiscal': { title: 'Año fiscal', crumbs: [['inicio','Inicio'],['presupuesto','Presupuesto']], presupuestoTab: 'fiscal' },
+
+  'kpis-proteccion-social': { title: 'Protección Social e Inclusión Económica', crumbs: [['inicio','Inicio'],['kpis','KPIs']], coberturas12: true },
+  'kpis-transferencias': { title: 'Transferencias monetarias', crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-proteccion-social','Protección Social e Inclusión Económica']] },
+
+  'kpis-trabajo': { title: 'Trabajo', crumbs: [['inicio','Inicio'],['kpis','KPIs']], items: true },
+  'trabajo-jubilados': { title:'Jubilados', crumbs:[['inicio','Inicio'],['kpis','KPIs'],['kpis-trabajo','Trabajo']], items:true },
+  'trabajo-contratos': { title:'Contratos', crumbs:[['inicio','Inicio'],['kpis','KPIs'],['kpis-trabajo','Trabajo']], items:true },
+
+  'kpis-pueblos': { title: 'Pueblos', crumbs: [['inicio','Inicio'],['kpis','KPIs']], items: true },
+  'pueblos-iniciativas': { title:'Iniciativas Económicas', crumbs:[['inicio','Inicio'],['kpis','KPIs'],['kpis-pueblos','Pueblos']], items:true },
+  'pueblos-resoluciones': { title:'Resoluciones', crumbs:[['inicio','Inicio'],['kpis','KPIs'],['kpis-pueblos','Pueblos']], items:true },
+
+  'kpis-cdh-movilidad': { title: 'CDH y Movilidad', crumbs: [['inicio','Inicio'],['kpis','KPIs']], items:true },
+  'cdh-credito': { title:'Crédito de Desarrollo Humano', crumbs:[['inicio','Inicio'],['kpis','KPIs'],['kpis-cdh-movilidad','CDH y Movilidad']], items:true },
+
+  'kpis-incentivos': { title: 'Incentivos Temporales', crumbs: [['inicio','Inicio'],['kpis','KPIs']], items: true },
+
+  'kpi-trabajo-jubilados': { title: kpiMetadata['1'].nombre, crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-trabajo','Trabajo'],['trabajo-jubilados','Jubilados']], kpiDetail:1, area:'Trabajo · Jubilados' },
+  'kpi-trabajo-contratos': { title: kpiMetadata['2'].nombre, crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-trabajo','Trabajo'],['trabajo-contratos','Contratos']], kpiDetail:2, area:'Trabajo · Contratos' },
+  'kpi-pueblos-iniciativas': { title: kpiMetadata['3'].nombre, crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-pueblos','Pueblos'],['pueblos-iniciativas','Iniciativas Económicas']], kpiDetail:3, area:'Pueblos · Iniciativas Económicas' },
+  'kpi-pueblos-resoluciones': { title: kpiMetadata['4'].nombre, crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-pueblos','Pueblos'],['pueblos-resoluciones','Resoluciones']], kpiDetail:4, area:'Pueblos · Resoluciones' },
+  'kpi-cdh-beneficiarios': { title: kpiMetadata['12'].nombre, crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-cdh-movilidad','CDH y Movilidad'],['cdh-credito','Crédito de Desarrollo Humano']], kpiDetail:12, area:'CDH y Movilidad · Crédito de Desarrollo Humano' }
+};
+
+// Rutas de componentes y detalle de indicador de Protección Social
+coberturas12.forEach(c => {
+  routes['proteccion-' + c.slug] = {
+    title: c.label,
+    crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-proteccion-social','Protección Social e Inclusión Económica']],
+    items: true
+  };
+  routes['cobertura-' + c.slug] = {
+    title: kpiMetadata[String(c.registro)].nombre,
+    crumbs: [['inicio','Inicio'],['kpis','KPIs'],['kpis-proteccion-social','Protección Social e Inclusión Económica'],['proteccion-' + c.slug,c.label]],
+    coberturaDetail: c.slug
+  };
+});
+
+function nav(route){ window.location.hash = '#/' + route; }
+
+function renderBreadcrumb(route){
+  const r = routes[route];
+  const bc = document.getElementById('breadcrumb');
+  if(!r){ bc.innerHTML = ''; return; }
+  let html = r.crumbs.map(([key,label]) => `<a onclick="nav('${key}')">${label}</a><span class="bc-sep">›</span>`).join('');
+  html += `<span class="bc-current">${r.title}</span>`;
+  bc.innerHTML = html;
+}
+
+function renderRoute(){
+  let route = (window.location.hash || '#/inicio').replace('#/', '');
+  if(!routes[route]) route = 'inicio';
+  const r = routes[route];
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  let pageId = 'page-' + route;
+  if(r.items){ pageId = 'page-generic-items'; }
+  if(r.coberturaDetail){ pageId = 'page-cobertura-detail'; }
+  if(r.kpiDetail){ pageId = 'page-kpi-detail'; }
+  if(r.presupuestoTab){ pageId = 'page-presupuesto'; }
+
+  const page = document.getElementById(pageId);
+  if(page) page.classList.add('active');
+  document.getElementById('headerBadge').textContent = r.title;
+  renderBreadcrumb(route);
+  closeMegaMenus();
+  window.scrollTo(0,0);
+
+  if(r.items){
+    renderItemList(route);
+  }
+  if(r.coberturas12){
+    renderCoberturas12();
+  }
+  if(r.coberturaDetail){
+    renderCoberturaDetail(r.coberturaDetail);
+  }
+  if(r.kpiDetail){
+    renderKpiDetail(r.kpiDetail, r.area);
+  }
+  if(route === 'kpis'){
+    renderKpisAreas();
+  }
+  if(r.presupuestoTab){
+    selectPresupuestoTab(r.presupuestoTab);
+  }
+  if(route === 'kpis-transferencias'){
+    resetDateFilter();
+  }
+}
+
+window.addEventListener('hashchange', renderRoute);
+renderCoberturas('anual');
+renderRoute();
+</script>
+
+</body>
+</html>
